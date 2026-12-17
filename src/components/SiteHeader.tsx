@@ -3,20 +3,34 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CountryBadge } from "@/components/CountryBadge";
 import { Icon, type IconName } from "@/components/Icon";
-import { BALKAN_COUNTRIES } from "@/data/countries";
 import { getSavedResources, listTracker } from "@/lib/storage";
 
 const LINKS: Array<{ href: string; label: string; text: string; icon: IconName }> = [
-  { href: "/izvori", label: "Baza servisa", text: "Svih 190 servisa", icon: "grid" },
-  { href: "/zemlje", label: "Zemlje", text: "8 zemalja regiona", icon: "globe" },
-  { href: "/wizard", label: "Gde da krenete", text: "Tri pitanja do servisa", icon: "compass" },
-  { href: "/alati", label: "CV i prijava", text: "Prompt studio i ATS", icon: "file" },
-  { href: "/porez", label: "Porez", text: "Kalkulator i rokovi", icon: "calculator" },
-  { href: "/plate", label: "Plate", text: "Preračun i izvori", icon: "trend" },
-  { href: "/vodici", label: "Vodiči", text: "Praktični tekstovi", icon: "book" },
-  { href: "/tracker", label: "Tracker", text: "Vaše prijave", icon: "kanban" },
+  {
+    "href": "/izvori",
+    "label": "Pronađite posao",
+    "text": "Oglasi, kompanije i freelance",
+    "icon": "compass"
+  },
+  {
+    "href": "/provera-oglasa",
+    "label": "Proverite oglas",
+    "text": "Provera sumnjivih signala",
+    "icon": "globe"
+  },
+  {
+    "href": "/alati",
+    "label": "Pripremite prijavu",
+    "text": "CV i priprema za prijavu",
+    "icon": "file"
+  },
+  {
+    "href": "/vodici",
+    "label": "Vodiči i alati",
+    "text": "Plate, porezi i praktični saveti",
+    "icon": "book"
+  }
 ];
 
 function isActive(pathname: string, href: string) {
@@ -75,7 +89,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-[#17312a]/8 bg-white/80 p-1.5 text-xs text-[#60736b] shadow-[0_8px_22px_rgba(23,49,42,.035)] xl:flex" aria-label="Glavna navigacija">
+          <nav className="hidden items-center gap-1 rounded-full border border-[#17312a]/8 bg-white/80 p-1.5 text-xs text-[#60736b] shadow-[0_8px_22px_rgba(23,49,42,.035)] lg:flex" aria-label="Glavna navigacija">
             {LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -92,20 +106,20 @@ export function SiteHeader() {
             <Link
               href="/tracker"
               onClick={close}
-              aria-label={`Sačuvano${savedCount > 0 ? `: ${savedCount}` : ""}`}
+              aria-label={`Moje prijave${savedCount > 0 ? `: ${savedCount}` : ""}`}
               className="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-[#17312a]/9 bg-white px-3 text-xs font-bold text-[#17312a] shadow-[0_6px_16px_rgba(23,49,42,.04)] sm:px-3.5"
             >
               <span aria-hidden className={savedCount > 0 ? "text-[#dc5b38]" : "text-[#60736b]"}>
                 <Icon name="heart" className="size-4" />
               </span>
-              <span className="hidden sm:inline">Sačuvano</span>
+              <span className="hidden sm:inline">Moje prijave</span>
               {savedCount > 0 ? (
                 <span className="grid min-w-5 place-items-center rounded-full bg-[#dc5b38] px-1.5 text-[10px] leading-5 text-white">{savedCount}</span>
               ) : null}
             </Link>
             <button
               type="button"
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-xs font-bold shadow-[0_6px_16px_rgba(23,49,42,.04)] transition xl:hidden ${open ? "border-[#17312a] bg-[#17312a] text-white" : "border-[#17312a]/10 bg-white text-[#17312a]"}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-xs font-bold shadow-[0_6px_16px_rgba(23,49,42,.04)] transition lg:hidden ${open ? "border-[#17312a] bg-[#17312a] text-white" : "border-[#17312a]/10 bg-white text-[#17312a]"}`}
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((value) => !value)}
@@ -124,7 +138,7 @@ export function SiteHeader() {
           <nav
             id="mobile-nav"
             aria-label="Mobilna navigacija"
-            className="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-[#17312a]/8 bg-[#fbfcf8] px-4 pb-8 pt-4 shadow-[0_28px_60px_rgba(23,49,42,.18)] sm:px-5 md:max-h-[calc(100dvh-72px)] md:px-12 xl:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-[#17312a]/8 bg-[#fbfcf8] px-4 pb-8 pt-4 shadow-[0_28px_60px_rgba(23,49,42,.18)] sm:px-5 md:max-h-[calc(100dvh-72px)] md:px-12 lg:hidden"
           >
             <div className="mx-auto max-w-3xl">
               <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -151,22 +165,6 @@ export function SiteHeader() {
                 })}
               </ul>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[.13em] text-[#7b8982]">Brzo do zemlje</p>
-              <ul className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {BALKAN_COUNTRIES.map((country) => (
-                  <li key={country.code}>
-                    <Link
-                      href={`/zemlje/${country.slug}`}
-                      onClick={close}
-                      className="flex min-h-11 items-center gap-2 rounded-full border border-[#17312a]/8 bg-white py-1 pl-1 pr-3 text-xs font-semibold leading-tight text-[#17312a] transition active:scale-[.98]"
-                    >
-                      <CountryBadge code={country.code} className="size-8 text-[9px]" />
-                      <span className="min-w-0">{country.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
               <div className="mt-6 flex items-center justify-between gap-3 rounded-[1.15rem] bg-[#17312a] p-4 text-white">
                 <div className="min-w-0">
                   <p className="text-sm font-bold">Pitanja ili dopuna?</p>
@@ -191,7 +189,7 @@ export function SiteHeader() {
           aria-label="Zatvorite meni"
           tabIndex={-1}
           onClick={close}
-          className="fixed inset-0 z-[65] bg-[#17312a]/25 backdrop-blur-[2px] xl:hidden"
+          className="fixed inset-0 z-[65] bg-[#17312a]/25 backdrop-blur-[2px] lg:hidden"
         />
       ) : null}
     </>

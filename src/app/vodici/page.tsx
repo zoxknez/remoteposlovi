@@ -1,3 +1,4 @@
+import { FlowHeading } from "@/components/FlowHeading";
 import Link from "next/link";
 import { GUIDES } from "@/data/guides";
 import { pageMeta } from "@/lib/seo";
@@ -11,16 +12,15 @@ export const metadata = pageMeta(
 export default function VodiciPage() {
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#17312a]/8 bg-[#f2f0e8]">
-        <div className="absolute -right-28 -top-28 size-[30rem] rounded-full border-[72px] border-white/25" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 py-14 md:px-12 md:py-20">
-          <p className="eyebrow">PRAKTIČNO, BEZ PUNILA</p>
-          <h1 className="mt-3 max-w-4xl font-serif text-5xl tracking-[-0.04em] md:text-7xl">Kratki vodiči za stvari koje stvarno zapinju.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-[#625f54]">CV, prevare, EOR, porez, pregovaranje i drugi praktični koraci. Vodiči dopunjuju bazu resursa, ne zamenjuju zvanične izvore.</p>
-        </div>
-      </section>
+      <FlowHeading label="RAD NA DALJINU / VODIČI I ALATI" title="Vodiči i alati" description="Za sve što dolazi posle pretrage: proverite uslove, uporedite ponude i pripremite ugovor ili prijavu." />
 
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-12 md:py-16">
+        <section className="mb-8 rounded-xl border border-[#17312a]/10 bg-white p-5" aria-labelledby="quick-tools">
+          <h2 id="quick-tools" className="font-serif text-2xl">Alati za rad na daljinu</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[["Uporedite prihode","/plate"],["Proverite poreske izvore","/porez"],["Pregledajte zemlje","/zemlje"],["Izaberite polazište","/wizard"]].map(([title,href])=><Link key={href} className="field-action inline-flex items-center" href={href}>{title} →</Link>)}
+          </div>
+        </section>
         <div className="grid gap-5 md:grid-cols-2">
           {GUIDES.map((guide, index) => (
             <Link key={guide.slug} href={`/vodici/${guide.slug}`} className="group relative overflow-hidden rounded-[1.6rem] border border-[#17312a]/8 bg-white p-6 shadow-[0_16px_40px_rgba(23,49,42,.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_56px_rgba(23,49,42,.09)] md:p-7">

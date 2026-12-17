@@ -1,3 +1,4 @@
+import { FlowHeading } from "@/components/FlowHeading";
 import { PromptToolkit } from "@/components/PromptToolkit";
 import { RESOURCES } from "@/data/sources";
 import { pageMeta } from "@/lib/seo";
@@ -9,14 +10,7 @@ export default function AlatiPage() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#17312a]/8 bg-[#eef3ed]">
-        <div className="absolute -right-28 -top-28 size-[30rem] rounded-full border-[72px] border-white/22" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 py-14 md:px-12 md:py-20">
-          <p className="eyebrow">CV · PRIJAVA · INTERVJU</p>
-          <h1 className="mt-3 max-w-4xl font-serif text-5xl tracking-[-0.04em] md:text-7xl">Studio za bolju prijavu, bez generičkog AI spama.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-[#52675f]">Generišite kvalitetan prompt, a zatim koristite proverene spoljne resurse za CV, ATS, portfolio, engleski i intervju. Tekst koji unesete u studio ne šalje se na server.</p>
-        </div>
-      </section>
+      <FlowHeading label="03 / PRIPREMITE PRIJAVU" title="Pripremite prijavu" description="Prilagodite CV konkretnom oglasu i spremite pitanja za intervju. Tekst koji unesete u studio ne šalje se na server." next={{href:"/tracker",label:"Otvorite evidenciju prijava"}} />
 
       <div className="mx-auto max-w-6xl px-5 py-12 md:px-12 md:py-16">
         <PromptToolkit />

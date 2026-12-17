@@ -1,4 +1,5 @@
+import { FlowHeading } from "@/components/FlowHeading";
 import { TrackerBoard } from "@/components/TrackerBoard";
 import { pageMeta } from "@/lib/seo";
 export const metadata=pageMeta("Tracker prijava","Lokalni premium tracker prijava sa follow-up ICS podsetnicima.","/tracker");
-export default function Page(){return <main><section className="border-b border-[#17312a]/8 bg-[#eef3ed]"><div className="mx-auto max-w-6xl px-5 py-14 md:px-12 md:py-20"><p className="eyebrow">LOKALNO U PREGLEDAČU</p><h1 className="mt-3 max-w-4xl font-serif text-5xl tracking-[-.04em] md:text-7xl">Pratite prijave bez još jednog naloga.</h1><p className="mt-5 max-w-2xl text-base leading-7 text-[#52675f]">Status, CV verzija, kontakt, napomene i follow-up. Tracker koristi IndexedDB ovog pregledača i ne šalje podatke na server.</p></div></section><div className="mx-auto max-w-6xl px-5 py-12 md:px-12 md:py-16"><TrackerBoard /></div></main>}
+export default function Page(){return <main><FlowHeading label="03 / PRATITE PRIJAVU" title="Moje prijave" description="Pratite statuse, verzije CV-ja i sledeći kontakt. Podaci ostaju u ovom pregledaču." next={{href:"/izvori?filter=saved",label:"Otvorite sačuvane izvore"}} /><div className="mx-auto max-w-6xl px-5 py-12 md:px-12 md:py-16"><TrackerBoard /></div></main>}
