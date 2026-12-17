@@ -119,7 +119,7 @@ export default async function GuidePage({ params }: Props) {
     resources: [],
   };
 
-  const related = meta.resources
+  const related = (guide.resources ?? meta.resources)
     .map((name) => RESOURCES.find((resource) => resource.name === name))
     .filter((resource): resource is NonNullable<typeof resource> => Boolean(resource))
     .slice(0, 4);
@@ -138,13 +138,13 @@ export default async function GuidePage({ params }: Props) {
           <div className="mt-5 max-w-4xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#52675f]">
-                {meta.category}
+                {guide.category ?? meta.category}
               </span>
               <span className="rounded-full border border-[#17312a]/10 bg-white/45 px-3 py-1.5 text-[10px] font-bold text-[#6e7b75]">
                 {meta.time} čitanja
               </span>
               <span className="rounded-full border border-[#17312a]/10 bg-white/45 px-3 py-1.5 text-[10px] font-bold text-[#6e7b75]">
-                Ažurirano 2026.
+                {guide.edition ? "Novo · decembar 2026." : "Ažurirano 2026."}
               </span>
             </div>
             <h1 className="mt-5 font-serif text-5xl leading-[1.02] tracking-[-0.045em] text-[#17312a] md:text-7xl">
@@ -173,6 +173,15 @@ export default async function GuidePage({ params }: Props) {
               ))}
             </ul>
           </section>
+
+          {guide.template && (
+            <section className="field-template mt-8" aria-labelledby="primer-teksta">
+              <p className="eyebrow">SPREMNO ZA KOPIRANJE</p>
+              <h2 id="primer-teksta" className="mt-2 font-serif text-3xl">Primer za vašu situaciju</h2>
+              <blockquote className="mt-4 leading-7">{guide.template}</blockquote>
+              {guide.actions?.length ? <div className="mt-5 flex flex-wrap gap-3">{guide.actions.map((action) => <Link className="field-action" key={action.href} href={action.href}>{action.label} →</Link>)}</div> : null}
+            </section>
+          )}
 
           <div className="mt-8 grid gap-5">
             {guide.body.map((paragraph, index) => (

@@ -6,6 +6,7 @@ import { CountryBadge } from "@/components/CountryBadge";
 import { ResourceCard } from "@/components/ResourceCard";
 import { ALL_SCOPES, getCountry } from "@/data/countries";
 import { RESOURCE_SECTIONS } from "@/data/sources";
+import { matchesSearch } from "@/lib/search";
 import { getSavedResources, toggleSavedResource } from "@/lib/storage";
 import type { CountryCode, Resource, ResourceSection, SourceHealth } from "@/types";
 
@@ -158,7 +159,7 @@ export function DirectoryExplorer({
   }, [query, country, ready]);
 
   const baseMatches = useMemo(() => {
-    const needle = query.trim().toLowerCase();
+    const needle = query.trim();
 
     return resources.filter((resource) => {
       if (showSaved && !saved.includes(resource.id)) return false;
@@ -185,7 +186,7 @@ export function DirectoryExplorer({
         .join(" ")
         .toLowerCase();
 
-      return haystack.includes(needle);
+      return matchesSearch(haystack, needle);
     });
   }, [resources, quick, query, saved, showSaved]);
 

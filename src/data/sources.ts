@@ -1,3 +1,4 @@
+import { DECEMBER_RESOURCES } from "./december-resources";
 import { getCountry } from "@/data/countries";
 import { slugify } from "@/lib/html";
 import type {
@@ -2441,7 +2442,9 @@ function isLocal(country: CountryCode): boolean {
   return country !== "eu" && country !== "global";
 }
 
-export const RESOURCES: Resource[] = [...SEEDS, ...EXTRA_SEEDS, ...BALKAN_SEEDS].map((seed) => {
+const DECEMBER_SEEDS: Seed[] = DECEMBER_RESOURCES.map((seed) => ({ ...seed, remoteScope: [...seed.remoteScope], jobTypes: [...seed.jobTypes], tags: [...seed.tags], categories: "categories" in seed ? [...seed.categories] : undefined }));
+
+export const RESOURCES: Resource[] = [...SEEDS, ...EXTRA_SEEDS, ...BALKAN_SEEDS, ...DECEMBER_SEEDS].map((seed) => {
   const regionSupport =
     seed.regionSupport ?? (isLocal(seed.country) ? "confirmed" : seed.country === "eu" ? "partial" : "unknown");
   return {

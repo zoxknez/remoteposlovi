@@ -32,7 +32,7 @@ export default function VodiciPage() {
               <h2 className="relative mt-7 max-w-lg font-serif text-3xl tracking-[-0.025em]">{guide.title}</h2>
               <p className="relative mt-3 min-h-[72px] text-sm leading-7 text-[#60736b]">{guide.summary}</p>
               <div className="relative mt-6 flex items-center justify-between border-t border-[#17312a]/7 pt-4">
-                <span className="text-[10px] font-bold uppercase tracking-[.11em] text-[#8a9690]">Praktični vodič</span>
+                <span className="text-[10px] font-bold uppercase tracking-[.11em] text-[#8a9690]">{guide.edition ? `Novo · ${guide.category}` : "Praktični vodič"}</span>
                 <span className="text-xs font-bold text-[#17312a] transition group-hover:translate-x-1 group-hover:text-[#dc5b38]">Pročitajte →</span>
               </div>
             </Link>
