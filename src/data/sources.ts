@@ -1,3 +1,4 @@
+import { JOB_SOURCE_UPDATE } from "./job-sources";
 import { DECEMBER_RESOURCES } from "./december-resources";
 import { getCountry } from "@/data/countries";
 import { slugify } from "@/lib/html";
@@ -15,7 +16,8 @@ import type {
   ResourceSection,
 } from "@/types";
 
-type Seed = {
+export type Seed = {
+  addedOn?: string;
   name: string;
   description: string;
   url: string;
@@ -2444,11 +2446,12 @@ function isLocal(country: CountryCode): boolean {
 
 const DECEMBER_SEEDS: Seed[] = DECEMBER_RESOURCES.map((seed) => ({ ...seed, remoteScope: [...seed.remoteScope], jobTypes: [...seed.jobTypes], tags: [...seed.tags], categories: "categories" in seed ? [...seed.categories] : undefined }));
 
-export const RESOURCES: Resource[] = [...SEEDS, ...EXTRA_SEEDS, ...BALKAN_SEEDS, ...DECEMBER_SEEDS].map((seed) => {
+export const RESOURCES: Resource[] = [...SEEDS, ...EXTRA_SEEDS, ...BALKAN_SEEDS, ...DECEMBER_SEEDS, ...JOB_SOURCE_UPDATE].map((seed) => {
   const regionSupport =
     seed.regionSupport ?? (isLocal(seed.country) ? "confirmed" : seed.country === "eu" ? "partial" : "unknown");
   return {
     id: slugify(seed.name),
+    addedOn: seed.addedOn,
     name: seed.name,
     url: seed.url,
     description: seed.description,

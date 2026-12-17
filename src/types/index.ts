@@ -80,6 +80,7 @@ export type CountryCode = BalkanCountry | "eu" | "global";
 export type ResourceKind = "Oglasi" | "Freelance" | "Alat";
 
 export interface Resource {
+  addedOn?: string;
   id: string;
   name: string;
   url: string;

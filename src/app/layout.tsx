@@ -1,11 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SupportMenu } from "@/components/SupportMenu";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { KOFI_URL, PAYPAL_URL } from "@/lib/support";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -77,15 +74,11 @@ export default function RootLayout({
             },
           }}
         />
-        <SiteHeader />
+        <header className="job-top"><div className="remote-bound"><a className="sr-only focus:not-sr-only" href="#sadrzaj">Preskočite na sadržaj</a><Link className="job-brand" href="/"><span aria-hidden>R</span> Remote poslovi</Link></div></header>
         <div id="sadrzaj" className="flex-1">
           {children}
         </div>
-        <SiteFooter />
-        <SupportMenu
-          paypalUrl={PAYPAL_URL}
-          kofiUrl={KOFI_URL}
-        />
+        <footer className="job-footer"><div className="remote-bound">Remote poslovi <span>Prijava se podnosi kod izvora.</span></div></footer>
       </body>
     </html>
   );

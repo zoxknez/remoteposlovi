@@ -351,3 +351,12 @@ header > div > a > span:first-child::after {
 .remote-source summary{cursor:pointer;min-height:28px}.remote-source details p{padding:.15rem 0 .35rem}
 .remote-source>a{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:auto;padding:.2rem .6rem;border-radius:.45rem;background:#e9f1e4;font-size:.83rem;font-weight:750}
 .remote-source>a:hover{background:#dcead4}
+
+.job-top{background:#142c29;color:#f1f8e9;border-bottom:4px solid #bad985}
+.job-brand{display:inline-flex;gap:.7rem;align-items:center;min-height:60px;font-weight:750}.job-brand span{background:#c9e99f;color:#142c29;border-radius:.48rem;padding:.25rem .5rem}
+.job-hub{padding-top:clamp(1.5rem,4vw,3.3rem)}.job-hub h1{font-size:clamp(2.7rem,6.2vw,5.6rem);margin:.55rem 0}
+.job-hub .remote-filters{margin-top:1rem}.job-hub .remote-filter-row input{font-size:1rem;min-height:48px}
+.job-hub .remote-filter-secondary{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.job-hub .remote-text-button{padding-inline:.3rem}
+.job-footer{background:#142c29;color:#e5efe0;padding:1.25rem 0;margin-top:2rem;font-size:.85rem}
+.job-footer div{display:flex;gap:.4rem 1rem;flex-wrap:wrap;justify-content:space-between}.job-footer span{color:#cbdacb}

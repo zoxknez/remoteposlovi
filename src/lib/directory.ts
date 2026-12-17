@@ -3,7 +3,7 @@ import { matchesSearch } from "@/lib/search";
 import type { CountryCode, Resource, ResourceSection } from "@/types";
 
 export const SECTIONS: ResourceSection[] = ["Poslovi","Freelance","Karijera","Učenje","Poslovanje","Sigurnost","Produktivnost","Komunikacija","AI","Zajednice","Remote rad"];
-export const REFINE = ["region","free","official","open","beginner","saved"] as const;
+export const REFINE = ["region","free","official","open","beginner","new","saved"] as const;
 export const PAGE_SIZE = 18;
 export type Filters = { query:string; country:CountryCode | "all"; section:ResourceSection | "Sve"; refine:(typeof REFINE)[number] | "none" };
 export const DEFAULT: Filters = {query:"",country:"all",section:"Sve",refine:"none"};
@@ -24,6 +24,7 @@ export function selectResources(resources: Resource[],filters:Filters,saved:stri
   return resources.filter(item=>{
     if (filters.country!=="all"&&item.country!==filters.country) return false;
     if (filters.section!=="Sve"&&item.section!==filters.section) return false;
+    if (filters.refine==="new"&&item.addedOn!=="2026-12-17") return false;
     if (filters.refine==="saved"&&!saved.includes(item.id)) return false;
     if (filters.refine==="region"&&item.regionSupport!=="confirmed") return false;
     if (filters.refine==="free"&&item.pricing!=="free") return false;
