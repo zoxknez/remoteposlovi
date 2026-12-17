@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CountryBadge } from "@/components/CountryBadge";
 import { BALKAN_COUNTRIES } from "@/data/countries";
+import { RESOURCES } from "@/data/sources";
 import { KOFI_URL, PAYPAL_URL } from "@/lib/support";
 
 const COLUMNS: Array<{ title: string; links: Array<[string, string]> }> = [
@@ -51,7 +52,7 @@ export function SiteFooter() {
               objavljujemo oglase, nego vodimo do servisa koji ih imaju.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2 text-[11px] font-bold text-[#c9d8d1]">
-              {["190+ servisa", "8 zemalja regiona", "Bez obaveznog naloga"].map((item) => (
+              {[`${RESOURCES.length} servisa`, `${BALKAN_COUNTRIES.length} zemalja regiona`, "Bez obaveznog naloga"].map((item) => (
                 <li key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{item}</li>
               ))}
             </ul>
@@ -141,7 +142,7 @@ export function SiteFooter() {
           <p>© 2026 Remote poslovi. Kurirana baza se proverava i dopunjava ručno i automatski.</p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             <span>Uslove i dostupnost proverite kod servisa.</span>
-            <span className="text-[#c7d6cf]">Ažurirano: novembar 2026.</span>
+            <span className="text-[#c7d6cf]">Ažurirano: decembar 2026.</span>
           </p>
         </div>
       </div>
