@@ -105,3 +105,11 @@ npm run build
 - proveriti da li servisi i dalje primaju korisnike iz regiona
 - pregledati health rezultate i redirecte
 - nove resurse dodavati samo ako donose novu praktičnu vrednost
+
+
+## Scheduled refresh
+Configure a secure random `CRON_SECRET` in the Vercel project's server-side
+production environment before deploying. Vercel uses this secret for the
+`Authorization: Bearer ...` header on scheduled requests. The refresh endpoint
+returns HTTP 503 if configuration is absent and HTTP 401 for invalid credentials.
+Never put the secret in source control, client-side variables, or logs.
